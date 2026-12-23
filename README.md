@@ -1,4 +1,4 @@
-# Demo websites (8 niches)
+# Demo websites (9 niches)
 
 Plain HTML, CSS and JavaScript. No build step: open any `index.html`, or upload a folder to GitHub Pages, Netlify or Vercel.
 
@@ -12,6 +12,7 @@ Plain HTML, CSS and JavaScript. No build step: open any `index.html`, or upload 
 | family-salon | Unisex or family salon |
 | bridal-studio | Bridal studio |
 | multi-branch-salon | Salon with branches |
+| gym | Gym or fitness club |
 
 ## Turn a demo into a client's site
 

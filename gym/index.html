@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takat Fitness Club</title>
+<meta name="claude:search" content="Demo website for a gym with photos, membership plan calculator, daily class timetable and free trial booking. White and charcoal with strong red and condensed headings. Also a fitness centre, yoga studio or health club website template.">
+<meta name="description" content="Gym, group classes and personal training in Ulhasnagar, for every level.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--head:'Barlow Condensed',Impact,sans-serif;--body:Barlow,system-ui,sans-serif;--hw:600;--ls:-.005em;--ink:#1a1d20;--acc:#b92c1c;--accd:#962113;--line:#d6d8da;--soft:#f4f4f3;--mute:#5d6368;--dark:#15181b;--r:2px;--veil:linear-gradient(90deg,#15181b 1%,#15181b00 42%)}
+h1,h2{line-height:1.02}h2{font-size:clamp(36px,4.300vw,56px)}.hero h1{font-size:clamp(46px,6.600vw,88px);max-width:5.6em}.brand{font-size:27px}.cards b{font-size:28px}.facts dt{font-size:27px}
+@media(min-width:761px){.hero .pic{left:34%}}.hero .pic img{object-position:50% 40%}
+.hero .btn.white{background:var(--acc);color:#fff}.hero .btn.white:hover{background:var(--accd)}
+.days{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px}.days button{flex:1 0 74px;min-height:52px;border:1px solid var(--line);background:#fff;font-weight:600;border-radius:2px}.days button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cls li{display:grid;grid-template-columns:120px 1.300fr 1fr 110px auto;gap:6px 24px;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:16px 22px}.cls b{font:600 25px/1.1 var(--head)}.cls .h{font-weight:600;font-variant-numeric:tabular-nums}.cls span{color:var(--mute)}.cls .h{color:var(--ink)}
+.dur{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.plans li{border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;align-items:start}.plans li.best{background:var(--dark);color:#fff;border-color:var(--dark);--focus:#fff}
+.plans h3{font:600 30px/1.1 var(--head)}.plans .pr{font:600 54px/1 var(--head);margin:16px 0 2px}.plans .pr small{font:500 17px var(--body)}.plans .tot{color:var(--mute);min-height:52px;line-height:1.45}.plans .best .tot{color:#ffffffc4}
+.plans ul{margin:18px 0 26px;width:100%}.plans ul li{border:0;padding:9px 0;border-top:1px solid #80808040;display:block;background:none}.plans .btn{margin-top:auto;width:100%}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.cls li{grid-template-columns:1fr auto;padding:16px}.cls .h{grid-row:1;grid-column:1}.cls b{grid-column:1}.cls .add{grid-column:2;grid-row:1/3}.cls span:not(.h){grid-column:1/-1;font-size:15px;line-height:1.35}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span class="addr" data-s="address"></span><span data-open></span><a data-tel data-s="phone"></a></div></div>
+<header class="bar"><div class="w"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#b92c1c"/><path d="M6 20h28M11 12v16M16 9v22M24 9v22M29 12v16" stroke="#fff" stroke-width="3.200"/></svg><span data-s="name"></span></a>
+<nav class="links" id="links"><a href="#offer">What we offer</a><a href="#timetable">Timetable</a><a href="#plans">Membership</a><a href="#gallery">Gallery</a><a href="#visit">Visit us</a></nav><a class="btn" href="#book">Book a free trial</a>
+<button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<main id="top">
+<div class="hero dark"><div class="pic"><img src="img/hero.jpg" alt="Woman lifting a barbell overhead in front of a dark brick wall" fetchpriority="high"></div>
+<div class="w"><div class="tx"><h1>Get strong. Stay strong.</h1><p>A well-equipped gym in Ulhasnagar with trainers on the floor and classes through the day. Your first visit is free.</p><div class="row"><a class="btn white" href="#book">Book a free trial</a><a class="btn line" href="#plans">See membership</a></div></div></div></div><div class="quick w"><form id="qf"><div class="field"><label for="q1">Try</label><select id="q1"></select></div><div class="field"><label for="q2">Your experience</label><select id="q2"></select></div><button class="btn">Choose a time</button></form></div><section class="" id="offer"><div class="w"><div class="head"><h2>What we offer</h2><p class="lead">Choose one to try it on a free visit.</p></div><div class="cards" id="cards"></div></div></section>
+<section class="soft" id="timetable"><div class="w"><div class="head"><h2>Class timetable</h2><p class="lead">Pick a day. Your first class is free.</p></div><div class="days" role="tablist" id="dy"></div><ul class="cls" id="cl"></ul></div></section>
+<section id="plans"><div class="w"><div class="head"><h2>Membership</h2><p class="lead">Longer plans cost less each month. A one-time joining fee applies.</p></div><div class="dur chips" id="du"></div><ul class="plans" id="pl"></ul></div></section>
+<section class="soft" id="about"><div class="w duo"><div><h2>New to the gym? Good place to start</h2><p class="lead">On your first day a trainer shows you the machines, checks how you move and writes a simple plan. You always know what to do next.</p><p class="lead">There is a trainer on the floor at every hour we are open, so you can ask for help with your form without paying extra.</p><dl class="facts"><div><dt>Trainers on floor</dt><dd>From opening to closing time</dd></div><div><dt>Women-only hour</dt><dd>11 am on Monday, Wednesday and Friday</dd></div><div><dt>Pause anytime</dt><dd>Freeze a 6 or 12 month plan for up to 30 days</dd></div></dl></div><div class="ph"><img src="img/about.jpg" alt="Gym floor with rows of strength machines" loading="lazy"></div></div></section><section class="darkbg" id="gallery"><div class="w"><div class="head"><h2>Inside the club</h2><p class="lead">Tap a photo to see it larger.</p></div><div class="grid" id="grid"></div></div></section><section class="soft" id="book"><div class="w"><div class="head"><h2>Book your free visit</h2><p class="lead">Bring sports shoes, a towel and water. You pay nothing today.</p></div><div class="bk"><form id="bf"><ol class="steps" id="st"><li>Your visit</li><li>Day and time</li><li>Your details</li><li>Review</li></ol><div class="pane"><h3>What would you like to do?</h3><div class="field"><label for="what">Visit for</label><select id="what"></select></div><div class="field" id="plf"><label for="plan">Membership you are interested in</label><select id="plan"></select></div><div class="field"><label for="exp">Your experience</label><select id="exp"></select></div></div><div class="pane" hidden><h3>When will you come?</h3><div id="wn"></div></div><div class="pane" hidden><h3>How do we reach you?</h3><div id="wh"></div></div><div class="pane" hidden><h3>Check and confirm</h3><dl class="rev" id="rv"></dl></div>
+<div class="act"><button type="button" class="btn line" id="bk0">Back</button><button type="button" class="btn" id="nx">Continue</button><button class="btn" id="go" hidden>Confirm free visit</button></div></form>
+<aside class="sum"><h3>Your visit</h3><ul id="sl"></ul><div class="t"><span id="tl"></span><span id="tt"></span></div><p id="tm"></p></aside></div></div></section><section class="faq"><div class="w"><div><h2>Before you join</h2><p class="lead">Something else? <a data-wa="">Ask on WhatsApp</a>.</p></div><div><details open><summary>I have never been to a gym. Is that a problem?</summary><p>Not at all. Tell us when you book and a trainer will spend the first visit with you.</p></details><details><summary>I have an injury or a health condition. Can I join?</summary><p>Check with your doctor first, and tell the trainer before you start. We will adjust the exercises to what your doctor advises.</p></details><details><summary>What age can I start?</summary><p>Sixteen and above. Members under 18 need a parent to sign the form.</p></details><details><summary>Can I pause or transfer my membership?</summary><p>You can freeze a 6 or 12 month plan for up to 30 days, or transfer it once to a family member.</p></details></div></div></section><section class="vis" id="visit"><div class="g"><div class="i" id="mp"><img src="img/visit.jpg" alt="Bright gym floor with machines and free weights" loading="lazy"></div><div class="c"><h2>Visit us</h2><p class="lead" data-s="address"></p><dl class="hrs" id="hrs"></dl><div class="row"><a class="btn" data-map>Get directions</a><a class="btn line" data-tel>Call the club</a></div></div></div></section>
+</main>
+<footer><div class="w"><div class="g"><div><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#b92c1c"/><path d="M6 20h28M11 12v16M16 9v22M24 9v22M29 12v16" stroke="#fff" stroke-width="3.200"/></svg><span data-s="name"></span></a><p style="margin-top:16px;max-width:36ch">Gym, group classes and personal training in Ulhasnagar, for every level.</p></div>
+<ul><li><a href="#offer">What we offer</a></li><li><a href="#timetable">Timetable</a></li><li><a href="#plans">Membership</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#visit">Visit us</a></li></ul><ul><li><a data-tel data-s="phone"></a></li><li><a data-wa="">WhatsApp</a></li><li><a data-map>Directions</a></li></ul></div>
+<div class="b"><span>Demo website. Prices, classes and timings are samples; photos are from Unsplash.</span><button class="linkish" data-owner>Owner view</button></div></div></footer>
+<a class="fab" data-wa="" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 27l1.6-5.4A11.5 11.5 0 1 1 11 25.6z"/><path d="M11.500 11c-.6 4.500 4.600 9.600 9 9l.8-2.600-3-1.600-1.300 1.300c-1.500-.7-2.700-1.900-3.300-3.300l1.300-1.300-1.500-3z" fill="#fff" stroke="none"/></svg></a>
+<dialog class="lb" id="lb"><img alt=""><div class="c"><button class="btn white" data-d="-1">Previous</button><button class="btn white" data-d="1">Next</button><button class="btn white" data-d="0">Close</button></div></dialog>
+<script src="config.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const {$, $$, money, clock, mins, esc} = kit, C = SITE.classes, D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], EXP = ['New to exercise', 'Exercise sometimes', 'Train regularly'];
+let months = 3, w;
+/* options for a free visit: the gym floor, or one class */
+const floor = 'Gym floor with a trainer', what = [floor, ...C.map(c => c.name)];
+app.options('#what', what); app.options('#q1', what); app.options('#exp', EXP); app.options('#q2', EXP); app.options('#plan', ['Not sure yet', ...SITE.plans.map(p => p.name)]);
+const cls = () => C.find(c => c.name === $('#what').value);
+const pick = (n, step) => { $('#what').value = what.includes(n) ? n : floor; w.refresh(); total(); if (step != null) s.go(step); };
+app.cards('#cards', [['strength', 'Strength training', 'Free weights, racks and machines'], ['cardio', 'Cardio floor', 'Treadmills, cycles and rowers'], ['classes', 'Group classes', 'Zumba, functional training, kickboxing'], ['pt', 'Personal training', 'One trainer, one plan, your pace'], ['yoga', 'Yoga and stretching', 'Mornings and weekends'], ['women', 'Women-only hour', 'Strength training with women only']], i => pick([floor, floor, 'Functional training', floor, 'Morning yoga', 'Women-only strength'][i], 0));
+/* timetable */
+const time = c => clock(mins(c.at));
+$('#dy').innerHTML = [1,2,3,4,5,6,0].map(d => `<button type="button" role="tab" data-d="${d}">${D[d].slice(0, 3)}</button>`).join('');
+function day(d) {
+  $$('#dy button').forEach(b => b.setAttribute('aria-selected', +b.dataset.d === d));
+  $('#cl').innerHTML = C.filter(c => c.days.includes(d)).sort((a, b) => mins(a.at) - mins(b.at)).map(c => `<li><span class="h">${time(c)}</span><b>${c.name}</b><span>${c.level}</span><span>${c.mins} min, ${c.where}</span><button type="button" class="add" data-c="${esc(c.name)}" aria-label="Try ${esc(c.name)}">Try it</button></li>`).join('');
+}
+$('#dy').onclick = e => { if (e.target.dataset.d) day(+e.target.dataset.d); }; $('#cl').onclick = e => { if (e.target.dataset.c) pick(e.target.dataset.c, 1); }; day(new Date().getDay());
+/* membership */
+app.radios('#du', 'du', SITE.durations.map(x => [String(x.months), `${x.months} ${x.months > 1 ? 'months' : 'month'}${x.off ? `, ${x.off}% off` : ''}`]), '3');
+function plans() {
+  const x = SITE.durations.find(d => d.months === months), end = new Date(); end.setMonth(end.getMonth() + months);
+  $('#pl').innerHTML = SITE.plans.map((p, i) => { const pm = Math.round(p.price * (100 - x.off) / 100); return `<li class="${p.top ? 'best' : ''}"><h3>${p.name}</h3><p class="pr">${money(pm)} <small>a month</small></p><p class="tot">${money(pm * months)} for ${months} ${months > 1 ? 'months' : 'month'}, plus ${money(SITE.joinFee)} to join. Valid till ${end.toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'})} if you start today.</p><ul>${p.has.map(h => `<li>${h}</li>`).join('')}</ul><button type="button" class="btn ${p.top ? 'white' : ''}" data-p="${i}">Try before you join</button></li>`; }).join('');
+}
+$('#du').onchange = e => { months = +e.target.value; plans(); total(); }; plans();
+$('#pl').onclick = e => { const i = e.target.dataset.p; if (i != null) { $('#plan').value = SITE.plans[i].name; pick(floor, 0); } };
+app.gallery([['g1', 'Row of dumbbells'], ['g2', 'Squat rack and bench'], ['g3', 'Barbell on the turf area'], ['g4', 'Push-ups on dumbbells'], ['g5', 'Machine row on the strength floor']]);
+/* booking: a class can only be booked at its own times */
+const hours = () => { const c = cls(); if (!c) return SITE.trialHours; const m = mins(c.at) + 60, e = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); return Object.fromEntries([0,1,2,3,4,5,6].map(d => [d, c.days.includes(d) ? [c.at, e] : null])); };
+let n = 0; w = kit.when($('#wn'), {hours, place: () => 'visit-' + (++n) + Date.now()});   // many people can come at the same time
+const h = kit.who($('#wh'));
+const planText = () => $('#plan').value === 'Not sure yet' ? '' : `${$('#plan').value}, ${months} ${months > 1 ? 'months' : 'month'}`;
+function total() { app.sum(`<li><span>${esc($('#what').value)}<small>${cls() ? cls().mins + ' min, ' + cls().where : 'About 1 hour'}</small></span><span>Free</span></li>` + (planText() ? `<li><span>Interested in<small>${esc(planText())}</small></span></li>` : ''), 'To pay today', money(0), w.get().text ? w.get().text + '.' : ''); }
+$('#what').onchange = () => { w.refresh(); total(); }; $('#plan').onchange = () => total(); $('#wn').addEventListener('change', total); addEventListener('kit-change', total);
+$('#qf').onsubmit = e => { e.preventDefault(); $('#exp').value = $('#q2').value; pick($('#q1').value, 1); };
+const s = app.steps({kind: 'Free visit', w, h, checks: [() => true, () => w.check(), () => h.check()], rows: () => [['Visit for', $('#what').value], ['Interested in', planText()], ['Experience', $('#exp').value], ['To pay today', money(0)]], done: () => { w.refresh(); total(); }, save: () => [$('#what').value, $('#plan').value, $('#exp').value], load: d => { if (d) { $('#plan').value = d[1]; $('#exp').value = d[2]; } pick(d?.[0]); }});
+}
+</script>
+</body>
+</html>
