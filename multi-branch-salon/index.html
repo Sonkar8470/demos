@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aaina Salons</title>
+<meta name="claude:search" content="Demo website for a salon chain with three branches, station-based branch finder, services by branch and booking. Charcoal and tan with photography. Also a multi-location business website template.">
+<meta name="description" content="Three unisex salons on the Central line: Kalyan West, Kalyan East and Ambernath East.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--head:Jost,system-ui,sans-serif;--body:Jost,system-ui,sans-serif;--hw:500;--ls:-.015em;--ink:#23211f;--acc:#8c5426;--accd:#6f411b;--line:#d9d3cc;--soft:#f6f4f1;--mute:#68625c;--dark:#1b1917;--r:0px;--veil:linear-gradient(90deg,#1b1917ee,#1b191766 60%,#1b191733);--bar:#8c5426}
+body{font-size:18px}.quick form,.bk form,.sum,.cards .p,.add,.pick label,.grid button{border-radius:0}.quick form{grid-template-columns:1fr 1.600fr auto}.quick output{font-weight:500;font-size:19px;line-height:1.35;min-height:50px;display:flex;align-items:center}
+.brs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.brs li{background:#fff;display:flex;flex-direction:column;border:1px solid #00000012}.brs .p{aspect-ratio:4/3;overflow:hidden}.brs .c{padding:24px;display:flex;flex-direction:column;flex:1;align-items:start}.brs h3{font-size:27px;font-weight:500;line-height:1.2}.brs .o{font-weight:600;color:var(--acc);margin:4px 0 12px;font-size:17px}.brs p{color:var(--mute);line-height:1.5}.brs details{width:100%;margin:8px 0 18px}.brs summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.brs dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:16px}.brs .r{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.sv{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sv th,.sv td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:center;line-height:1.3}.sv thead th{font-weight:600;border-bottom:2px solid var(--ink)}.sv th:first-child,.sv td:first-child{text-align:left;padding-left:0}.sv svg{width:22px;margin:auto}.sv .no{color:#8b847d;font-size:16px}
+@media(max-width:900px){.brs{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.sv{font-size:15px}.sv th,.sv td{padding:12px 3px}.quick form{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span class="addr" data-s="address"></span><span data-open></span><a data-tel data-s="phone"></a></div></div>
+<header class="bar"><div class="w"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#23211f"/><ellipse cx="20" cy="20" rx="9" ry="12.500" fill="none" stroke="#d9a56b" stroke-width="2.200"/><path d="M16 23l7-8" stroke="#d9a56b" stroke-width="2"/></svg><span data-s="name"></span></a>
+<nav class="links" id="links"><a href="#branches">Branches</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#book">Book</a></nav><a class="btn" href="#book">Book a visit</a>
+<button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<main id="top">
+<div class="hero dark"><div class="pic"><img src="img/hero.jpg" alt="Salon with leather chairs and mirrors on a brick wall" fetchpriority="high"></div>
+<div class="w"><div class="tx"><h1>The same good cut, closer to your station</h1><p>Three unisex salons along the Central line. One price list, one standard.</p><div class="row"><a class="btn white" href="#book">Book a visit</a><a class="btn line" href="#branches">See branches</a></div></div></div></div><div class="quick w"><form id="qf"><div class="field"><label for="q1">Your station</label><select id="q1"></select></div><output id="ans" for="q1"></output><button class="btn" id="qb"></button></form></div>
+<section class="soft" id="branches" style="margin-top:-52px;padding-top:calc(clamp(64px,8vw,112px) + 52px)"><div class="w"><div class="head"><h2>Our branches</h2></div><ul class="brs" id="bl"></ul></div></section>
+<section id="services"><div class="w"><div class="head"><h2>Services at each branch</h2><p class="lead">Prices are the same everywhere.</p></div><table class="sv"><thead id="th"></thead><tbody id="tb"></tbody></table></div></section><section class="darkbg" id="gallery"><div class="w"><div class="head"><h2>Inside our salons</h2><p class="lead">Tap a photo to see it larger.</p></div><div class="grid" id="grid"></div></div></section><section class="soft" id="book"><div class="w"><div class="head"><h2>Book a visit</h2><p class="lead">Choose a branch and we show what it offers and when it is open.</p></div><div class="bk"><form id="bf"><ol class="steps" id="st"><li>Branch and services</li><li>Day and time</li><li>Your details</li><li>Review</li></ol><div class="pane"><h3>Where and what?</h3><p class="lbl">Branch</p><div class="chips" id="bc"></div><div class="field"><label for="bg">Service type</label><select id="bg"></select></div><div class="pick" id="pk"></div><p class="err" id="e1"></p></div><div class="pane" hidden><h3>When should we expect you?</h3><div id="wn"></div></div><div class="pane" hidden><h3>How do we reach you?</h3><div id="wh"></div></div><div class="pane" hidden><h3>Check and confirm</h3><dl class="rev" id="rv"></dl></div>
+<div class="act"><button type="button" class="btn line" id="bk0">Back</button><button type="button" class="btn" id="nx">Continue</button><button class="btn" id="go" hidden>Confirm visit</button></div></form>
+<aside class="sum"><h3>Your visit</h3><ul id="sl"></ul><div class="t"><span id="tl"></span><span id="tt"></span></div><p id="tm"></p></aside></div></div></section><section class="faq"><div class="w"><div><h2>Before you visit</h2><p class="lead">Something else? <a data-wa="">Ask on WhatsApp</a>.</p></div><div><details open><summary>Can I move my booking to another branch?</summary><p>Yes. Call either branch and they will shift it if the time is free.</p></details><details><summary>Do stylists work at more than one branch?</summary><p>Some do. Ask for the person by name on WhatsApp and we will tell you where they are that week.</p></details><details><summary>Can I walk in?</summary><p>Yes. Booked guests are seated first, so expect a wait on weekends.</p></details><details><summary>Are gift vouchers valid at every branch?</summary><p>Yes, for any service on the list.</p></details></div></div></section>
+</main>
+<footer><div class="w"><div class="g"><div><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#23211f"/><ellipse cx="20" cy="20" rx="9" ry="12.500" fill="none" stroke="#d9a56b" stroke-width="2.200"/><path d="M16 23l7-8" stroke="#d9a56b" stroke-width="2"/></svg><span data-s="name"></span></a><p style="margin-top:16px;max-width:36ch">Three unisex salons on the Central line: Kalyan West, Kalyan East and Ambernath East.</p></div>
+<ul><li><a href="#branches">Branches</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#book">Book</a></li></ul><ul><li><a data-tel data-s="phone"></a></li><li><a data-wa="">WhatsApp</a></li><li><a data-map>Directions</a></li></ul></div>
+<div class="b"><span>Demo website. Branches, prices and timings are samples; photos are from Unsplash.</span><button class="linkish" data-owner>Owner view</button></div></div></footer>
+<a class="fab" data-wa="" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 27l1.6-5.4A11.5 11.5 0 1 1 11 25.6z"/><path d="M11.500 11c-.6 4.500 4.600 9.600 9 9l.8-2.600-3-1.600-1.300 1.300c-1.500-.7-2.700-1.900-3.300-3.300l1.300-1.300-1.500-3z" fill="#fff" stroke="none"/></svg></a>
+<dialog class="lb" id="lb"><img alt=""><div class="c"><button class="btn white" data-d="-1">Previous</button><button class="btn white" data-d="1">Next</button><button class="btn white" data-d="0">Close</button></div></dialog>
+<script src="config.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const {$, $$, money, esc} = kit, B = SITE.branches, S = SITE.stations, by = id => B.find(b => b.id === id), map = b => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.address + ', ' + b.name); let cur = B[2], near = B[2], w, c;
+app.options('#q1', S);
+function station() {
+  const s = $('#q1').value, i = S.indexOf(s), dist = b => Math.abs(S.indexOf(b.at) - i), min = Math.min(...B.map(dist)), n = B.filter(b => dist(b) === min); near = n[0];
+  $('#ans').textContent = min ? `${n.map(b => b.name).join(' and ')}: ${min} ${min > 1 ? 'stops' : 'stop'} from ${s}` : n.length > 1 ? `Two branches here: ${n.map(b => b.name).join(' and ')}` : `${near.name}, ${near.walk}`; $('#qb').textContent = 'Book at ' + near.name;
+}
+$('#q1').value = 'Ulhasnagar'; $('#q1').onchange = station; station();
+$('#qf').onsubmit = e => { e.preventDefault(); branch(near.id); s.go(0); };
+$('#bl').innerHTML = B.map(b => `<li><div class="p"><img src="img/${b.id}.jpg" alt="${b.name} salon interior" loading="lazy"></div><div class="c"><h3>${b.name}</h3><p class="o">${kit.openText(b.hours)}</p><p>${b.address}</p><p>${b.walk}</p><p><a href="tel:${b.phone.replace(/\s/g, '')}">${b.phone}</a></p><details><summary>All timings</summary><dl>${kit.hoursRows(b.hours).map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></details><div class="r"><button type="button" class="btn" data-b="${b.id}">Book here</button><a target="_blank" rel="noopener" href="${map(b)}">Get directions</a></div></div></li>`).join('');
+$('#bl').onclick = e => { if (e.target.dataset.b) { branch(e.target.dataset.b); s.go(0); } };
+$('#th').innerHTML = `<tr><th>Service</th><th>Price</th>${B.map(b => `<th>${b.name}</th>`).join('')}</tr>`;
+$('#tb').innerHTML = Object.values(SITE.menu).flat().map(x => `<tr><td>${x[0]}</td><td>${x[3]?.from ? 'From ' : ''}${money(x[1])}</td>${B.map(b => `<td>${b.no.includes(x[0]) ? '<span class="no">No</span>' : '<svg viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4 13l5 5L20 6" fill="none" stroke="#8c5426" stroke-width="2.600"/></svg>'}</td>`).join('')}</tr>`).join('');
+app.gallery([['g1', 'Blow-dry at the barber chair'], ['g2', 'Stylist finishing a short cut'], ['g3', 'Barber tools on a leather mat'], ['g4', 'Hair wash at the basin'], ['g5', 'Curling long hair']]);
+app.radios('#bc', 'br', B.map(b => [b.id, b.name]), cur.id);
+c = app.cart({allowed: n => !cur.no.includes(n), change: () => total()});
+const branch = id => { cur = by(id) || B[2]; $('#br-' + cur.id).checked = true; c.prune(); w?.refresh(); total(); };
+$('#bc').onchange = e => branch(e.target.value);
+w = kit.when($('#wn'), {hours: () => cur.hours, place: () => cur.id}); const h = kit.who($('#wh'));
+function total() { app.sum((c?.items().length ? c.lines() : '<li>No services chosen yet</li>') , c?.from() ? 'Total from' : 'Total', money(c ? c.total() : 0), `${cur.name}. ${w?.get().text ? w.get().text + '.' : ''} ${c?.time() ? 'About ' + c.dur(c.time()) + '.' : ''}`); }
+$('#wn').addEventListener('change', total); addEventListener('kit-change', total);
+const s = app.steps({kind: 'Visit', w, h, checks: [() => c.check(), () => w.check(), () => h.check()], rows: () => [['Branch', cur.name], ['Services', c.text()], ['Time needed', c.dur(c.time())], [c.from() ? 'Total from' : 'Total', money(c.total())]], done: () => { c.clear(); branch(cur.id); }, save: () => [cur.id, c.save()], load: d => { c.load(d?.[1]); branch(d?.[0] || cur.id); }});
+}
+</script>
+</body>
+</html>

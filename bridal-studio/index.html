@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shringar Bridal Studio</title>
+<meta name="claude:search" content="Demo website for a bridal make-up studio with Indian bridal photography, function planner, live estimate, beauty countdown and trial booking. Deep wine with gold and an elegant serif. Also a make-up artist website template.">
+<meta name="description" content="Bridal make-up, hair and draping for every function, in Ambernath and across the region.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500..700&family=Mukta:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--head:'Cormorant Garamond',Georgia,serif;--body:Mukta,system-ui,sans-serif;--hw:600;--ink:#2f1119;--acc:#6a1329;--accd:#520d1e;--line:#e2d2d2;--soft:#faf5f2;--mute:#6d5558;--dark:#1b0c09;--gold:#e6bd6a;--veil:linear-gradient(90deg,#1b0c09 2%,#1b0c0988 24%,#1b0c0900 42%);--bar:#e6bd6a;--onbar:#2f1119}
+.bar{--bar:#fff}h2{font-size:clamp(34px,4.200vw,54px)}.hero h1{font-size:clamp(42px,5.800vw,78px);line-height:1.02}@media(min-width:761px){.hero .pic{left:34%}.hero h1{max-width:8.5em}.hero .pic img{object-position:50% 20%}}
+.hero .btn.white{background:var(--gold)}.hero .btn.white:hover{background:#f0cd84}
+.looks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.looks .p{aspect-ratio:3/4.300;overflow:hidden;border-radius:4px}.looks b{display:block;font:600 26px/1.2 var(--head);margin-top:14px}.looks p{color:var(--mute);font-size:16px;line-height:1.45;margin-top:2px}
+.count ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 20px}.count li{border-top:2px solid var(--acc);padding-top:16px}.count li b{display:block;font:600 27px/1.1 var(--head);margin-bottom:6px;color:var(--acc)}.count li.past{border-color:var(--line)}.count li.past,.count li.past b{color:#8a7779}
+.pane .two{margin-top:18px}.ven{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px}.ven input{width:20px;height:20px;accent-color:var(--acc)}
+@media(max-width:900px){.looks{grid-template-columns:repeat(5,44vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px}.looks li{scroll-snap-align:center}.count ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}}
+@media(max-width:760px){.hero .pic img{object-position:52% 0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span class="addr" data-s="address"></span><span data-open></span><a data-tel data-s="phone"></a></div></div>
+<header class="bar"><div class="w"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#6a1329"/><path d="M20 6v7M20 13c5 0 9 4 9 9H11c0-5 4-9 9-9zM11 25h18M13 25v5M20 25v7M27 25v5" fill="none" stroke="#e6bd6a" stroke-width="2"/></svg><span data-s="name"></span></a>
+<nav class="links" id="links"><a href="#looks">Looks</a><a href="#book">Plan and book</a><a href="#count">Countdown</a><a href="#gallery">Gallery</a><a href="#visit">Visit us</a></nav><a class="btn" href="#book">Book a trial</a>
+<button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<main id="top">
+<div class="hero dark"><div class="pic"><img src="img/hero.jpg" alt="Indian bride in a red and gold saree with traditional jewellery" fetchpriority="high"></div>
+<div class="w"><div class="tx"><h1>Your wedding look, planned to the last pin</h1><p>Make-up, hair and draping for every function, with a trial before you decide.</p><div class="row"><a class="btn white" href="#book">Plan and book</a><a class="btn line" href="#looks">See the looks</a></div></div></div></div>
+<section id="looks"><div class="w"><div class="head"><h2>A different look for every function</h2><p class="lead">Each one is planned around your outfit, jewellery and the time of day.</p></div><ul class="looks" id="lk"></ul></div></section><section class="soft" id="book"><div class="w"><div class="head"><h2>Plan your functions</h2><p class="lead">Choose what you need, see the estimate and book a trial.</p></div><div class="bk"><form id="bf"><ol class="steps" id="st"><li>Functions</li><li>Trial time</li><li>Your details</li><li>Review</li></ol><div class="pane"><h3>Which functions do you need us for?</h3><div class="pick" id="fn"></div><div class="two"><div class="field"><label for="date">Wedding date</label><input type="date" id="date"></div><div class="field"><label for="guests">Family members for make-up</label><input type="number" id="guests" min="0" max="30" value="2" inputmode="numeric"></div></div><label class="ven"><input type="checkbox" id="trav" checked><span>Artist comes to the venue (<span id="tv"></span> a day)</span></label><p class="err" id="e1"></p></div><div class="pane" hidden><h3>When can you come for the trial?</h3><p style="color:var(--mute);margin:-8px 0 18px">It takes about 90 minutes. Bring your blouse, dupatta and a photo of a look you like.</p><div id="wn"></div></div><div class="pane" hidden><h3>How do we reach you?</h3><div id="wh"></div></div><div class="pane" hidden><h3>Check and confirm</h3><dl class="rev" id="rv"></dl></div>
+<div class="act"><button type="button" class="btn line" id="bk0">Back</button><button type="button" class="btn" id="nx">Continue</button><button class="btn" id="go" hidden>Confirm trial</button></div></form>
+<aside class="sum"><h3>Your estimate</h3><ul id="sl"></ul><div class="t"><span id="tl"></span><span id="tt"></span></div><p id="tm"></p></aside></div></div></section>
+<section class="count" id="count"><div class="w"><div class="head"><h2>Your countdown</h2><p class="lead" id="cp"></p></div><ol id="cl"></ol></div></section><section class="darkbg" id="gallery"><div class="w"><div class="head"><h2>Gallery</h2><p class="lead">Tap a photo to see it larger.</p></div><div class="grid" id="grid"></div></div></section><section class="faq"><div class="w"><div><h2>Questions brides ask</h2><p class="lead">Something else? <a data-wa="">Ask on WhatsApp</a>.</p></div><div><details open><summary>How early should I book?</summary><p>Three to six months for the wedding season. We take one bride a day, so good dates go first.</p></details><details><summary>Which products do you use?</summary><p>We choose them at the trial based on your skin type, and patch test anything new to you.</p></details><details><summary>What if my skin reacts?</summary><p>That is why the trial comes well before the date. We change the products and test again.</p></details><details><summary>Can you travel outside Ambernath?</summary><p>Yes. Venues further away have a travel charge, which we confirm before you pay.</p></details></div></div></section><section class="vis" id="visit"><div class="g"><div class="i" id="mp"><img src="img/visit.jpg" alt="Bride seated in a red lehenga with gold jewellery" loading="lazy"></div><div class="c"><h2>Visit the studio</h2><p class="lead" data-s="address"></p><dl class="hrs" id="hrs"></dl><div class="row"><a class="btn" data-map>Get directions</a><a class="btn line" data-tel>Call the studio</a></div></div></div></section>
+</main>
+<footer><div class="w"><div class="g"><div><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#6a1329"/><path d="M20 6v7M20 13c5 0 9 4 9 9H11c0-5 4-9 9-9zM11 25h18M13 25v5M20 25v7M27 25v5" fill="none" stroke="#e6bd6a" stroke-width="2"/></svg><span data-s="name"></span></a><p style="margin-top:16px;max-width:36ch">Bridal make-up, hair and draping for every function, in Ambernath and across the region.</p></div>
+<ul><li><a href="#looks">Looks</a></li><li><a href="#book">Plan and book</a></li><li><a href="#count">Countdown</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#visit">Visit us</a></li></ul><ul><li><a data-tel data-s="phone"></a></li><li><a data-wa="">WhatsApp</a></li><li><a data-map>Directions</a></li></ul></div>
+<div class="b"><span>Demo website. Prices are samples; photos are from Unsplash and are not our own clients.</span><button class="linkish" data-owner>Owner view</button></div></div></footer>
+<a class="fab" data-wa="" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 27l1.6-5.4A11.5 11.5 0 1 1 11 25.6z"/><path d="M11.500 11c-.6 4.500 4.600 9.600 9 9l.8-2.600-3-1.600-1.300 1.300c-1.500-.7-2.700-1.900-3.300-3.300l1.300-1.300-1.500-3z" fill="#fff" stroke="none"/></svg></a>
+<dialog class="lb" id="lb"><img alt=""><div class="c"><button class="btn white" data-d="-1">Previous</button><button class="btn white" data-d="1">Next</button><button class="btn white" data-d="0">Close</button></div></dialog>
+<script src="config.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const {$, $$, money, iso, esc} = kit, F = SITE.functions, sel = new Set(['mehendi', 'wedding', 'reception']);
+$('#lk').innerHTML = F.map(f => `<li><div class="p"><img src="img/${f.id}.jpg" alt="Bridal look for ${f.name}" loading="lazy"></div><b>${f.name}</b><p>${f.look}</p></li>`).join('');
+$('#fn').innerHTML = F.map(f => `<label><input type="checkbox" id="f-${f.id}" value="${f.id}" ${sel.has(f.id) ? 'checked' : ''}><span>${f.name}<small>${f.look}</small></span><span>${money(f.price)}</span></label>`).join('');
+const now = new Date(), D = $('#date'), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), plus = n => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
+D.min = iso(now); D.value = iso(plus(100)); $('#tv').textContent = money(SITE.travel);
+const list = () => F.filter(f => sel.has(f.id)), names = () => list().map(f => f.name).join(', '), guests = () => Math.min(30, Math.max(0, parseInt($('#guests').value) || 0)), wed = () => D.value ? new Date(D.value + 'T00:00') : null, long = x => x.toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'});
+let total = 0, w;
+function draw() {
+  const l = list(), base = l.reduce((a, f) => a + f.price, 0), off = l.length >= 3 ? Math.round(base * SITE.comboOff / 100) : 0, days = new Set(l.map(f => f.day)).size, tr = $('#trav').checked ? days * SITE.travel : 0, gs = l.length ? guests() * SITE.perGuest : 0;
+  total = base - off + tr + gs; const row = (a, b, c) => `<li><span>${a}${c ? `<small>${c}</small>` : ''}</span><span>${b}</span></li>`;
+  app.sum(l.map(f => row(f.name, money(f.price))).join('') + (off ? row(`${SITE.comboOff}% off`, '− ' + money(off), '3 or more functions') : '') + (gs ? row('Family make-up', money(gs), guests() + (guests() > 1 ? ' people' : ' person')) : '') + (tr ? row('Venue visits', money(tr), days + (days > 1 ? ' days' : ' day')) : ''), 'Estimate', money(total), `Trial fee ${money(SITE.trial)}, paid at the studio. ${w?.get().text ? 'Trial on ' + w.get().text + '.' : ''}`);
+  const d = wed(), left = d ? Math.round((d - t0) / 864e5) : null;
+  $('#cp').textContent = d ? `${left} ${left === 1 ? 'day' : 'days'} until ${long(d)}. Change the date in the planner to update this.` : 'Choose a wedding date in the planner to see your dates.';
+  $('#cl').innerHTML = SITE.countdown.map(([n, t]) => { const x = d && new Date(d.getFullYear(), d.getMonth(), d.getDate() - n); return `<li class="${x && x < t0 ? 'past' : ''}"><b>${x ? x.toLocaleDateString('en-IN', {day: 'numeric', month: 'short'}) : n + ' days before'}</b>${t}</li>`; }).join('');
+  if (l.length) $('#e1').textContent = '';
+}
+$('#fn').onchange = e => { e.target.checked ? sel.add(e.target.value) : sel.delete(e.target.value); draw(); }; D.onchange = $('#guests').oninput = $('#trav').onchange = draw;
+app.gallery([['g1', 'Bride in a pink lehenga'], ['g2', 'Bride smiling behind her veil'], ['g3', 'Close-up of bridal eye make-up'], ['g4', 'Bride during the sindoor ceremony'], ['g5', 'Hands with mehendi and gold bangles']]);
+w = kit.when($('#wn')); const h = kit.who($('#wh'), {name: "Bride's name"}); $('#wn').addEventListener('change', draw); addEventListener('kit-change', draw);
+const first = () => { const bad = !sel.size ? 'Choose at least one function.' : !wed() || wed() < t0 ? 'Choose a wedding date from today onwards.' : ''; $('#e1').textContent = bad; return !bad; };
+app.steps({kind: 'Trial', w, h, checks: [first, () => w.check(), () => h.check()], rows: () => [['Wedding', long(wed())], ['Functions', names()], ['Family make-up', guests() ? guests() + (guests() > 1 ? ' people' : ' person') : ''], ['Venue visits', $('#trav').checked ? 'Yes' : 'No'], ['Estimate', money(total)], ['Trial fee', money(SITE.trial)]],
+  done: () => { ['mehendi', 'haldi', 'sangeet', 'wedding', 'reception'].forEach(i => $('#f-' + i).checked = sel.has(i)); D.value = iso(plus(100)); draw(); }, save: () => ({f: [...sel], d: D.value, g: guests()}), load: d => { if (d?.f) { sel.clear(); d.f.forEach(x => sel.add(x)); F.forEach(f => $('#f-' + f.id).checked = sel.has(f.id)); D.value = d.d; $('#guests').value = d.g; } draw(); }});
+}
+</script>
+</body>
+</html>

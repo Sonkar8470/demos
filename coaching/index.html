@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ekagra Commerce Classes</title>
+<meta name="claude:search" content="Demo website for a commerce coaching institute with photos, course cards, weekly batch timetable, fee planner and demo class booking. White with deep indigo. Also a tuition class or academy website template.">
+<meta name="description" content="Coaching for 11th, 12th, CA Foundation, CMA Foundation and CS students in Ulhasnagar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--head:'Albert Sans',system-ui,sans-serif;--body:'Albert Sans',system-ui,sans-serif;--hw:700;--ls:-.025em;--ink:#1b2140;--acc:#2b3a86;--accd:#202c69;--line:#cfd4e6;--soft:#f3f5fb;--mute:#5a6078;--dark:#171d3d;--card:4/3}
+.tt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.tt th{font-size:15px;text-align:left;font-weight:600;color:var(--mute);padding:12px 10px;border-bottom:2px solid var(--ink)}
+.tt td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.35}.tt td b{display:block;font-weight:700}.tt td small{color:var(--mute);font-size:15px}
+.tt .d{text-align:center;width:9%}.tt td.on span{display:block;background:#e4e8f7;color:var(--acc);border-radius:4px;padding:9px 4px;font-size:14px;font-weight:600;line-height:1.25}
+.tt .few{color:#a3341c;font-weight:600}.tt .m{display:none}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 72px;align-items:start}
+.bill{background:#fff;border:1px solid #00000014;border-radius:6px;padding:clamp(22px,3vw,34px)}.bill h3{font-size:22px;font-weight:700}.bill p{color:var(--mute)}.bill table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}.bill td{padding:11px 0;border-bottom:1px solid #00000014}.bill td:last-child{text-align:right;font-weight:600}.bill tfoot td{border:0;font-size:24px;font-weight:700;padding-top:18px}
+@media(max-width:760px){.tt .d{display:none}.tt .m{display:table-cell}.plan{grid-template-columns:minmax(0,1fr)}.tt td,.tt th{padding-inline:4px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span class="addr" data-s="address"></span><span data-open></span><a data-tel data-s="phone"></a></div></div>
+<header class="bar"><div class="w"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="6" fill="#2b3a86"/><path d="M12 11h16M12 20h12M12 29h16" stroke="#fff" stroke-width="3.4"/></svg><span data-s="name"></span></a>
+<nav class="links" id="links"><a href="#courses">Courses</a><a href="#timetable">Timetable</a><a href="#fees">Fees</a><a href="#visit">Visit us</a></nav><a class="btn" href="#book">Book a demo class</a>
+<button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<main id="top">
+<div class="hero split"><div class="pic"><img src="img/hero.jpg" alt="Student standing in a classroom with classmates at their desks" fetchpriority="high"></div>
+<div class="w"><div class="tx"><h1>Commerce coaching from 11th to CA Foundation</h1><p>Small batches, weekly tests and fees you can see before you join. Attend one class free and decide.</p><div class="row"><a class="btn " href="#book">Book a demo class</a><a class="btn line" href="#timetable">See the timetable</a></div></div></div></div><div class="quick w"><form id="qf"><div class="field"><label for="q1">Course</label><select id="q1"></select></div><div class="field"><label for="q2">Batch</label><select id="q2"></select></div><button class="btn">Book a demo class</button></form></div><section class="" id="courses"><div class="w"><div class="head"><h2>Courses</h2><p class="lead">Choose a course to see its batches and fees.</p></div><div class="cards" id="cards"></div></div></section>
+<section class="soft" id="timetable"><div class="w"><div class="head"><h2>Weekly timetable</h2><p class="lead">Every running batch with timings and seats left.</p></div><div class="chips" id="f"></div>
+<table class="tt"><thead><tr><th>Batch</th><th class="d">Mon</th><th class="d">Tue</th><th class="d">Wed</th><th class="d">Thu</th><th class="d">Fri</th><th class="d">Sat</th><th class="m">Timing</th><th>Seats</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section id="about"><div class="w duo"><div class="ph"><img src="img/lib.jpg" alt="Student walking between library shelves" loading="lazy"></div><div><h2>Taught properly, tested every week</h2><p class="lead">Each chapter ends with a written test, checked and returned with corrections. Parents get attendance and marks on WhatsApp every month.</p><p class="lead">Doubts are cleared the same day, in the half hour after class. Nobody has to wait for a separate doubt session.</p><dl class="facts"><div><dt>Weekly tests</dt><dd>Checked papers returned within three days</dd></div><div><dt>Monthly report</dt><dd>Marks and attendance sent to parents</dd></div><div><dt>Free demo</dt><dd>Sit in on a class before you pay</dd></div></dl></div></div></section>
+<section class="soft" id="fees"><div class="w plan"><div><h2>Plan your fees</h2><p class="lead" style="margin-bottom:26px">Books and test papers are included. Choose a course and how you want to pay.</p><p class="lbl">Course</p><div class="chips" id="fc"></div><p class="lbl">Payment</p><div class="chips" id="fp"></div></div><div class="bill"><h3 id="bn"></h3><p id="bs"></p><table><tbody id="bb"></tbody><tfoot><tr><td>Total</td><td id="bt"></td></tr></tfoot></table></div></div></section><section class="" id="book"><div class="w"><div class="head"><h2>Book a free demo class</h2><p class="lead">Parents are welcome. Bring the last marksheet if you want advice on a course.</p></div><div class="bk"><form id="bf"><ol class="steps" id="st"><li>Course</li><li>Day and time</li><li>Your details</li><li>Review</li></ol><div class="pane"><h3>Which course and batch?</h3><div class="field"><label for="course">Course</label><select id="course"></select></div><p class="lbl">Batch</p><div class="pick" id="bp"></div><p class="err" id="e1"></p></div><div class="pane" hidden><h3>When can you come?</h3><div id="wn"></div></div><div class="pane" hidden><h3>How do we reach you?</h3><div id="wh"></div></div><div class="pane" hidden><h3>Check and confirm</h3><dl class="rev" id="rv"></dl></div>
+<div class="act"><button type="button" class="btn line" id="bk0">Back</button><button type="button" class="btn" id="nx">Continue</button><button class="btn" id="go" hidden>Confirm demo class</button></div></form>
+<aside class="sum"><h3>Your demo class</h3><ul id="sl"></ul><div class="t"><span id="tl"></span><span id="tt"></span></div><p id="tm"></p></aside></div></div></section><section class="faq"><div class="w"><div><h2>Before you join</h2><p class="lead">Something else? <a data-wa="">Ask on WhatsApp</a>.</p></div><div><details open><summary>Can I join in the middle of the term?</summary><p>Yes. We give you notes and recorded practice papers for the chapters already covered, and a teacher helps you catch up.</p></details><details><summary>What if I miss a class?</summary><p>Sit in on the same chapter in the other batch, or collect the notes and clear doubts after your next class.</p></details><details><summary>Is the fee refundable?</summary><p>If you leave within the first seven days we return the fee, less the cost of books.</p></details><details><summary>Do you help choose between CA, CMA and CS?</summary><p>Yes. Book a demo class for any course and ask for a counselling chat after it.</p></details></div></div></section><section class="vis" id="visit"><div class="g"><div class="i" id="mp"><img src="img/visit.jpg" alt="Empty classroom with desks facing a green board" loading="lazy"></div><div class="c"><h2>Visit us</h2><p class="lead" data-s="address"></p><dl class="hrs" id="hrs"></dl><div class="row"><a class="btn" data-map>Get directions</a><a class="btn line" data-tel>Call the office</a></div></div></div></section>
+</main>
+<footer><div class="w"><div class="g"><div><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="6" fill="#2b3a86"/><path d="M12 11h16M12 20h12M12 29h16" stroke="#fff" stroke-width="3.4"/></svg><span data-s="name"></span></a><p style="margin-top:16px;max-width:36ch">Coaching for 11th, 12th, CA Foundation, CMA Foundation and CS students in Ulhasnagar.</p></div>
+<ul><li><a href="#courses">Courses</a></li><li><a href="#timetable">Timetable</a></li><li><a href="#fees">Fees</a></li><li><a href="#visit">Visit us</a></li></ul><ul><li><a data-tel data-s="phone"></a></li><li><a data-wa="">WhatsApp</a></li><li><a data-map>Directions</a></li></ul></div>
+<div class="b"><span>Demo website. Fees, timings and seats are samples; photos are from Unsplash.</span><button class="linkish" data-owner>Owner view</button></div></div></footer>
+<a class="fab" data-wa="" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 27l1.6-5.4A11.5 11.5 0 1 1 11 25.6z"/><path d="M11.500 11c-.6 4.500 4.600 9.600 9 9l.8-2.600-3-1.600-1.300 1.300c-1.500-.7-2.700-1.900-3.300-3.300l1.300-1.300-1.500-3z" fill="#fff" stroke="none"/></svg></a>
+
+<script src="config.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const {$, $$, esc, money, clock, mins} = kit, C = SITE.courses, by = id => C.find(c => c.id === id), D = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const days = b => b.days.length > 4 ? D[b.days[0]] + ' to ' + D[b.days.at(-1)] : b.days.map(d => D[d]).join(', '), hrs = b => clock(mins(b.from)) + ' to ' + clock(mins(b.to));
+let batch = 0, c = '12', p = '1';
+app.cards('#cards', C.map(x => [x.img, x.name, x.subjects + '.', `${x.months} months, ${money(x.fee)}`]).concat([['help', 'Not sure which one?', 'Tell us your marks and interests. We help you choose.', 'Book a demo class']]), i => { if (!C[i]) return $('#book').scrollIntoView(); $('#filter-' + C[i].id).checked = true; table(C[i].id); c = C[i].id; $('#fee-' + c).checked = true; bill(); $('#timetable').scrollIntoView(); });
+app.radios('#f', 'filter', [['all', 'All courses'], ...C.map(x => [x.id, x.name])], 'all');
+function table(f) {
+  $('#tb').innerHTML = SITE.batches.map((b, i) => f !== 'all' && b.c !== f ? '' : `<tr><td><b>${by(b.c).name}</b><small>${b.name}</small></td>${[1,2,3,4,5,6].map(d => `<td class="d ${b.days.includes(d) ? 'on' : ''}">${b.days.includes(d) ? `<span>${hrs(b)}</span>` : ''}</td>`).join('')}<td class="m">${days(b)}<br>${hrs(b)}</td><td class="${b.seats < 7 ? 'few' : ''}">${b.seats} left</td><td><button type="button" class="add" data-b="${i}">Demo</button></td></tr>`).join('');
+}
+$('#f').onchange = e => table(e.target.value); table('all');
+$('#tb').onclick = e => { const i = e.target.dataset.b; if (i != null) { choose(+i); s.go(0); } };
+/* fees */
+app.radios('#fc', 'fee', C.map(x => [x.id, x.name]), c); app.radios('#fp', 'pay', [['1', 'All at once, 5% off'], ['2', '2 parts'], ['4', '4 parts']], p);
+function bill() {
+  const x = by(c), n = +p, total = n === 1 ? Math.round(x.fee * .95) : x.fee, now = new Date(), step = Math.max(1, Math.floor(x.months / n));
+  $('#bn').textContent = x.name; $('#bs').textContent = `${x.subjects}. ${x.months} months.`;
+  const rows = n === 1 ? [['Course fee', money(x.fee)], ['5% off for paying at once', '− ' + money(x.fee - total)]] : [...Array(n)].map((_, i) => [i ? new Date(now.getFullYear(), now.getMonth() + i * step, 5).toLocaleDateString('en-IN', {day: 'numeric', month: 'long'}) : 'On joining', money(total / n)]);
+  $('#bb').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join(''); $('#bt').textContent = money(total);
+}
+$('#fc').onchange = e => { c = e.target.value; bill(); }; $('#fp').onchange = e => { p = e.target.value; bill(); }; bill();
+/* booking */
+app.options('#course', C.map(x => [x.id, x.name])); app.options('#q1', C.map(x => [x.id, x.name]));
+const qf = () => app.options('#q2', SITE.batches.map((b, i) => [b, i]).filter(x => x[0].c === $('#q1').value).map(([b, i]) => [i, `${b.name}: ${days(b)}, ${hrs(b)}`])); $('#q1').onchange = qf; qf();
+$('#qf').onsubmit = e => { e.preventDefault(); choose(+$('#q2').value); s.go(1); };
+function choose(i) { batch = i; const b = SITE.batches[i]; $('#course').value = b.c; $('#bp').innerHTML = SITE.batches.map((x, k) => x.c !== b.c ? '' : `<label><input type="radio" name="bt" id="bt-${k}" value="${k}" ${k === i ? 'checked' : ''}><span>${x.name}<small>${days(x)}</small></span><span>${hrs(x)}</span></label>`).join(''); total(); }
+$('#course').onchange = e => choose(SITE.batches.findIndex(b => b.c === e.target.value)); $('#bp').onchange = e => { batch = +e.target.value; total(); };
+const w = kit.when($('#wn')), h = kit.who($('#wh'), {name: "Student's name", phone: "Parent's mobile number"});
+const total = () => { const b = SITE.batches[batch]; app.sum(`<li><span>${by(b.c).name}<small>${b.name}, ${hrs(b)}</small></span></li>`, 'Demo class', 'Free', w.get().text ? w.get().text + '.' : 'Pick a time in the next step.'); };
+$('#wn').addEventListener('change', total); addEventListener('kit-change', total); choose(0);
+const s = app.steps({kind: 'Demo class', w, h, checks: [() => true, () => w.check(), () => h.check()], rows: () => { const b = SITE.batches[batch]; return [['Course', by(b.c).name], ['Batch', `${b.name}, ${days(b)}, ${hrs(b)}`]]; }, done: () => choose(0), save: () => batch, load: b => choose(SITE.batches[b] ? b : 0)});
+}
+</script>
+</body>
+</html>

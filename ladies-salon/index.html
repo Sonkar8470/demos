@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roop Beauty Salon</title>
+<meta name="claude:search" content="Demo website for a women-only beauty salon with photos, price list, bill total, booking and beauty classes. White with rose pink and an elegant serif. Also a ladies beauty parlour website template.">
+<meta name="description" content="A women-only beauty salon in Dombivli West for hair, skin, nails and make-up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&family=Mulish:wght@400..700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--head:'Playfair Display',Georgia,serif;--body:Mulish,system-ui,sans-serif;--hw:500;--ink:#33202a;--acc:#a23557;--accd:#842845;--line:#e5cfd7;--soft:#fbf4f6;--mute:#6f5a63;--dark:#3a1725;--veil:linear-gradient(90deg,#f6e3e9 2%,#f6e3e900 50%)}
+.hero.light{background:#f6e3e9}.hero.light p{color:#5b424c}.hero .pic img{object-position:60% 30%}@media(min-width:761px){.hero .pic{left:26%}}footer .brand svg *{stroke:#fff}
+.cls li{display:grid;grid-template-columns:1fr auto;gap:2px 24px;align-items:center;padding:18px 0;border-bottom:1px solid #ffffff30}.cls b{font:500 22px/1.3 var(--head)}.cls small{font-size:16px;color:#ffffffc4;grid-column:1}.cls .m{font-size:19px;font-weight:600;grid-row:1/3;grid-column:2;text-align:right}.cls a{font-size:15px;font-weight:400;display:block;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span class="addr" data-s="address"></span><span data-open></span><a data-tel data-s="phone"></a></div></div>
+<header class="bar"><div class="w"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.200" fill="none" stroke="#a23557" stroke-width="1.500"/><path d="M14 30V11h7.500a5.500 5.500 0 0 1 0 11H14m7 0 7 8" fill="none" stroke="#a23557" stroke-width="2.200"/></svg><span data-s="name"></span></a>
+<nav class="links" id="links"><a href="#services">Services</a><a href="#prices">Prices</a><a href="#classes">Classes</a><a href="#gallery">Gallery</a><a href="#visit">Visit us</a></nav><a class="btn" href="#book">Book a visit</a>
+<button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<main id="top">
+<div class="hero light"><div class="pic"><img src="img/hero.jpg" alt="Woman with long styled hair seen from behind against a pink wall" fetchpriority="high"></div>
+<div class="w"><div class="tx"><h1>A little time that is only yours</h1><p>Hair, skin, nails and make-up in a comfortable, women-only salon in Dombivli West.</p><div class="row"><a class="btn " href="#book">Book a visit</a><a class="btn line" href="#prices">See prices</a></div></div></div></div><div class="quick w"><form id="qf"><div class="field"><label for="q1">Service type</label><select id="q1"></select></div><div class="field"><label for="q2">Service</label><select id="q2"></select></div><button class="btn">Choose a time</button></form></div><section class="" id="services"><div class="w"><div class="head"><h2>Our services</h2><p class="lead">Choose one to see its prices.</p></div><div class="cards" id="cards"></div></div></section><div class="soft"><section id="prices"><div class="w"><div class="head"><h2>Price list</h2><p class="lead">Add everything you want done. The total and time add up as you go.</p></div><div class="tabs" role="tablist" id="tabs"></div><ul class="list" id="list" role="tabpanel"></ul><div class="cartbar" style="background:#fff"><span id="cb" aria-live="polite"></span><a class="btn" href="#book">Continue to booking</a></div></div></section></div>
+<section id="about"><div class="w duo"><div><h2>Comfortable, private and on time</h2><p class="lead">Only women work here and only women visit, so you can relax. Waxing and facials are done in closed rooms.</p><p class="lead">We use a fresh strip, a clean towel and new blades for every guest. If you have sensitive skin, tell us and we will test a small patch first.</p><dl class="facts"><div><dt>Women only</dt><dd>Staff and guests</dd></div><div><dt>Clear prices</dt><dd>The bill matches the list</dd></div><div><dt>Private rooms</dt><dd>For waxing and facials</dd></div></dl></div><div class="ph"><img src="img/g2.jpg" alt="Bright salon with round lit mirrors" loading="lazy"></div></div></section>
+<section class="darkbg" id="classes"><div class="w duo"><div class="ph"><img src="img/class.jpg" alt="Make-up brushes on a dressing table" loading="lazy"></div><div class="cls"><h2>Learn with us</h2><p class="lead" style="margin-bottom:14px">Small weekday batches, for starting your own parlour or just for yourself.</p><ul id="cl"></ul></div></div></section><section class="" id="gallery"><div class="w"><div class="head"><h2>Our work and our space</h2><p class="lead">Tap a photo to see it larger.</p></div><div class="grid" id="grid"></div></div></section><section class="soft" id="book"><div class="w"><div class="head"><h2>Book a visit</h2><p class="lead">Pay at the salon after your visit.</p></div><div class="bk"><form id="bf"><ol class="steps" id="st"><li>Services</li><li>Day and time</li><li>Your details</li><li>Review</li></ol><div class="pane"><h3>What would you like done?</h3><div class="field"><label for="bg">Service type</label><select id="bg"></select></div><div class="pick" id="pk"></div><p class="err" id="e1"></p></div><div class="pane" hidden><h3>When should we expect you?</h3><div id="wn"></div></div><div class="pane" hidden><h3>How do we reach you?</h3><div id="wh"></div></div><div class="pane" hidden><h3>Check and confirm</h3><dl class="rev" id="rv"></dl></div>
+<div class="act"><button type="button" class="btn line" id="bk0">Back</button><button type="button" class="btn" id="nx">Continue</button><button class="btn" id="go" hidden>Confirm visit</button></div></form>
+<aside class="sum"><h3>Your visit</h3><ul id="sl"></ul><div class="t"><span id="tl"></span><span id="tt"></span></div><p id="tm"></p></aside></div></div></section><section class="faq"><div class="w"><div><h2>Before you visit</h2><p class="lead">Something else? <a data-wa="">Ask on WhatsApp</a>.</p></div><div><details open><summary>Can I walk in?</summary><p>Yes, for threading and quick services. For facials, colour and make-up, please book so a room is free.</p></details><details><summary>How long before a function should I get a facial?</summary><p>Two or three days is a good gap. Avoid trying a new product the day before.</p></details><details><summary>Do you come home for bridal make-up?</summary><p>Yes. Message us the date and area for a price.</p></details><details><summary>Is there a patch test for colour or bleach?</summary><p>Yes, and we ask for one if you have reacted before. Come in 48 hours earlier.</p></details></div></div></section><section class="vis" id="visit"><div class="g"><div class="i" id="mp"><img src="img/visit.jpg" alt="Salon chairs in front of a long mirror" loading="lazy"></div><div class="c"><h2>Visit us</h2><p class="lead" data-s="address"></p><dl class="hrs" id="hrs"></dl><div class="row"><a class="btn" data-map>Get directions</a><a class="btn line" data-tel>Call the salon</a></div></div></div></section>
+</main>
+<footer><div class="w"><div class="g"><div><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.200" fill="none" stroke="#a23557" stroke-width="1.500"/><path d="M14 30V11h7.500a5.500 5.500 0 0 1 0 11H14m7 0 7 8" fill="none" stroke="#a23557" stroke-width="2.200"/></svg><span data-s="name"></span></a><p style="margin-top:16px;max-width:36ch">A women-only beauty salon in Dombivli West for hair, skin, nails and make-up.</p></div>
+<ul><li><a href="#services">Services</a></li><li><a href="#prices">Prices</a></li><li><a href="#classes">Classes</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#visit">Visit us</a></li></ul><ul><li><a data-tel data-s="phone"></a></li><li><a data-wa="">WhatsApp</a></li><li><a data-map>Directions</a></li></ul></div>
+<div class="b"><span>Demo website. Prices, timings and classes are samples; photos are from Unsplash.</span><button class="linkish" data-owner>Owner view</button></div></div></footer>
+<a class="fab" data-wa="" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 27l1.6-5.4A11.5 11.5 0 1 1 11 25.6z"/><path d="M11.500 11c-.6 4.500 4.600 9.600 9 9l.8-2.600-3-1.600-1.300 1.300c-1.500-.7-2.700-1.900-3.300-3.300l1.300-1.300-1.500-3z" fill="#fff" stroke="none"/></svg></a>
+<dialog class="lb" id="lb"><img alt=""><div class="c"><button class="btn white" data-d="-1">Previous</button><button class="btn white" data-d="1">Next</button><button class="btn white" data-d="0">Close</button></div></dialog>
+<script src="config.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const {$, money} = kit;
+const list = [['hair', 'Hair', 'Cuts, colour, spa and styling', 'Hair', 'From ₹350'], ['facial', 'Facials and threading', 'Clean-up, facials and brows', 'Face', 'From ₹30'], ['nails', 'Nails and hands', 'Manicure, pedicure, gel polish', 'Nails', 'From ₹450'], ['makeup', 'Make-up', 'Party and bridal looks', 'Make-up', 'From ₹2,500'], ['spa', 'Hair spa', 'For dry and damaged hair', 'Hair', '₹900'], ['party', 'Get ready with us', 'Make-up, hair and saree draping', 'Make-up', 'From ₹500']];
+let w; const c = app.cart({change: () => total()});
+app.cards('#cards', list.map(x => [x[0], x[1], x[2], x[4]]), i => { c.tab(list[i][3]); $('#prices').scrollIntoView(); });
+$('#cl').innerHTML = SITE.classes.map(x => `<li><b>${x[0]}</b><small>${x[1]}</small><span class="m">${money(x[2])}<a target="_blank" rel="noopener" href="${kit.waLink(`Hello ${SITE.name}, I'd like to join the ${x[0]} class. When does the next batch start?`)}">Ask for dates</a></span></li>`).join('');
+app.gallery([['g1', 'Hair wash at the salon'], ['g5', 'Blow-dry with a round brush'], ['g3', 'Neat natural manicure'], ['g4', 'Make-up brushes and products'], ['g2', 'Salon with round lit mirrors']]);
+app.options('#q1', Object.keys(SITE.menu)); const q = () => app.options('#q2', SITE.menu[$('#q1').value].map(s => [$('#q1').value + ': ' + s[0], `${s[0]} (${money(s[1])})`])); $('#q1').onchange = q; q();
+$('#qf').onsubmit = e => { e.preventDefault(); c.tab($('#q1').value); c.add($('#q2').value); s.go(1); };
+w = kit.when($('#wn')); const h = kit.who($('#wh'));
+function total() { app.sum(c.items().length && c.lines(), c.from() ? 'Total from' : 'Total', money(c.total()), [c.time() ? 'About ' + c.dur(c.time()) + '.' : '', w?.get().text ? w.get().text + '.' : ''].join(' ')); }
+$('#wn').addEventListener('change', total); addEventListener('kit-change', total);
+const s = app.steps({kind: 'Visit', w, h, checks: [c.check, () => w.check(), () => h.check()], rows: () => [['Services', c.text()], ['Time needed', c.dur(c.time())], [c.from() ? 'Total from' : 'Total', money(c.total())]], done: c.clear, save: c.save, load: c.load});
+}
+</script>
+</body>
+</html>

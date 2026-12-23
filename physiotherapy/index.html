@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gati Physiotherapy and Rehab</title>
+<meta name="claude:search" content="Demo website for a physiotherapy and rehabilitation clinic with photos, conditions treated, home-visit pincode check and session booking. White with navy blue. Also a rehab centre or sports injury clinic template.">
+<meta name="description" content="Physiotherapy and rehabilitation in Ulhasnagar, at the clinic or at your home.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..800&family=Red+Hat+Text:wght@400..700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--head:'Red Hat Display',system-ui,sans-serif;--body:'Red Hat Text',system-ui,sans-serif;--hw:700;--ls:-.02em;--ink:#14263f;--acc:#17447e;--accd:#103361;--line:#cbd6e3;--soft:#f1f5f9;--mute:#54657a;--dark:#10243f;--veil:linear-gradient(90deg,#f1f5f9 22%,#f1f5f900 58%)}
+.hero .pic img{object-position:62% 40%}.hero.split .w{padding-bottom:72px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;counter-reset:a}.flow li{border-top:2px solid var(--acc);padding-top:20px}.flow b{display:block;font:700 22px/1.25 var(--head);margin-bottom:6px}.flow p{color:var(--mute)}.flow small{font-size:15px;color:var(--acc);font-weight:600}
+.pin{display:flex;gap:10px;margin-top:10px;max-width:420px}.pin input{flex:1;min-height:50px;padding:0 14px;border:0;border-radius:4px;background:#fff;color:#111;font-size:17px}#po{display:block;min-height:3.4em;margin-top:12px;font-weight:600}.darkbg .btn{background:#fff;color:var(--ink)}.darkbg .btn:hover{background:#e7ecf2}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.hero.split .w{padding-bottom:40px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span class="addr" data-s="address"></span><span data-open></span><a data-tel data-s="phone"></a></div></div>
+<header class="bar"><div class="w"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="19" fill="#17447e"/><path d="M12 28c3-9 7-3 9-9s5-7 8-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="13" r="3" fill="#fff"/></svg><span data-s="name"></span></a>
+<nav class="links" id="links"><a href="#conditions">Conditions</a><a href="#how">How it works</a><a href="#home">Home visits</a><a href="#visit">Visit us</a></nav><a class="btn" href="#book">Book a session</a>
+<button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<main id="top">
+<div class="hero split"><div class="pic"><img src="img/hero.jpg" alt="Physiotherapist treating a patient lying on her side" fetchpriority="high"></div>
+<div class="w"><div class="tx"><h1>Move without pain again</h1><p>One-to-one physiotherapy for back, knee and shoulder pain, sports injuries and recovery after surgery.</p><div class="row"><a class="btn " href="#book">Book a session</a><a class="btn line" href="#conditions">See conditions</a></div></div></div></div><section class="" id="conditions"><div class="w"><div class="head"><h2>What we treat</h2><p class="lead">Session counts are what people often plan for. Yours is decided after the first assessment.</p></div><div class="cards" id="cards"></div></div></section>
+<section class="soft" id="how"><div class="w"><div class="head"><h2>How treatment works</h2></div><ol class="flow"><li><small>First visit</small><b>Assessment</b><p>We test movement and strength, read your reports and explain what is causing the pain.</p></li><li><small>Weeks 1 to 4</small><b>Treatment</b><p>Hands-on therapy and guided exercise with the same physiotherapist each time.</p></li><li><small>After that</small><b>Home plan</b><p>A short exercise routine you can keep doing, so the pain is less likely to return.</p></li></ol></div></section>
+<section class="darkbg" id="home"><div class="w duo"><div><h2>Physiotherapy at home</h2><p class="lead">For patients after surgery, a stroke or a fall. A home session costs <b id="hf"></b> and lasts about 45 minutes.</p><form id="pf" style="margin-top:26px"><label for="pc" style="font-weight:600">Enter your pincode</label><div class="pin"><input id="pc" inputmode="numeric" maxlength="6" placeholder="421001"><button class="btn">Check</button></div></form><output id="po" for="pc"></output></div><div class="ph"><img src="img/home.jpg" alt="Physiotherapist supporting a patient's arm" loading="lazy"></div></div></section><section class="soft" id="book"><div class="w"><div class="head"><h2>Book a session</h2><p class="lead">Wear loose clothes. Bring X-rays, MRI reports and your doctor's note if you have them.</p></div><div class="bk"><form id="bf"><ol class="steps" id="st"><li>Condition</li><li>Day and time</li><li>Your details</li><li>Review</li></ol><div class="pane"><h3>What needs attention?</h3><div class="pick" id="ar"></div><p class="lbl" style="margin-top:18px">Where?</p><div class="chips" id="mode"></div></div><div class="pane" hidden><h3>Choose a time</h3><div id="wn"></div></div><div class="pane" hidden><h3>How do we reach you?</h3><div id="wh"></div></div><div class="pane" hidden><h3>Check and confirm</h3><dl class="rev" id="rv"></dl></div>
+<div class="act"><button type="button" class="btn line" id="bk0">Back</button><button type="button" class="btn" id="nx">Continue</button><button class="btn" id="go" hidden>Confirm session</button></div></form>
+<aside class="sum"><h3>Your session</h3><ul id="sl"></ul><div class="t"><span id="tl"></span><span id="tt"></span></div><p id="tm"></p></aside></div></div></section><section class="faq"><div class="w"><div><h2>Before your visit</h2><p class="lead">Something else? <a data-wa="">Ask on WhatsApp</a>.</p></div><div><details open><summary>Do I need a doctor's referral?</summary><p>No. You can come directly. If something needs a doctor or a scan, we tell you at the first visit.</p></details><details><summary>Will it hurt?</summary><p>Some movements can be uncomfortable, but you should not be in sharp pain. Tell us and we change the exercise.</p></details><details><summary>How long is a session?</summary><p>About 45 minutes. The first visit can take an hour because of the assessment.</p></details><details><summary>Can someone come with me?</summary><p>Yes, and for older patients we prefer it, so a family member can learn the home exercises.</p></details></div></div></section><section class="vis" id="visit"><div class="g"><div class="i" id="mp"><img src="img/visit.jpg" alt="Physiotherapist treating a patient's back" loading="lazy"></div><div class="c"><h2>Visit us</h2><p class="lead" data-s="address"></p><dl class="hrs" id="hrs"></dl><div class="row"><a class="btn" data-map>Get directions</a><a class="btn line" data-tel>Call the clinic</a></div></div></div></section>
+</main>
+<footer><div class="w"><div class="g"><div><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="19" fill="#17447e"/><path d="M12 28c3-9 7-3 9-9s5-7 8-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="13" r="3" fill="#fff"/></svg><span data-s="name"></span></a><p style="margin-top:16px;max-width:36ch">Physiotherapy and rehabilitation in Ulhasnagar, at the clinic or at your home.</p></div>
+<ul><li><a href="#conditions">Conditions</a></li><li><a href="#how">How it works</a></li><li><a href="#home">Home visits</a></li><li><a href="#visit">Visit us</a></li></ul><ul><li><a data-tel data-s="phone"></a></li><li><a data-wa="">WhatsApp</a></li><li><a data-map>Directions</a></li></ul></div>
+<div class="b"><span>Demo website. Fees and session counts are samples; photos are from Unsplash. Your physiotherapist decides the plan after examining you.</span><button class="linkish" data-owner>Owner view</button></div></div></footer>
+<a class="fab" data-wa="" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 27l1.6-5.4A11.5 11.5 0 1 1 11 25.6z"/><path d="M11.500 11c-.6 4.500 4.600 9.600 9 9l.8-2.600-3-1.600-1.300 1.300c-1.500-.7-2.700-1.900-3.300-3.300l1.300-1.300-1.500-3z" fill="#fff" stroke="none"/></svg></a>
+
+<script src="config.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const {$, $$, money} = kit, A = SITE.parts; let part = 0;
+app.cards('#cards', A.map(a => [a.img, a.name, a.see + '.', a.n]), i => { pick(i); s.go(1); });
+$('#hf').textContent = money(SITE.homeFee);
+$('#ar').innerHTML = A.map((a, i) => `<label><input type="radio" name="ar" id="ar-${i}" value="${i}"><span>${a.name}</span></label>`).join('');
+app.radios('#mode', 'mode', [['clinic', `At the clinic, ${money(SITE.clinicFee)}`], ['home', `At my home, ${money(SITE.homeFee)}`]], 'clinic');
+const home = () => $('#mode-home').checked, fee = () => home() ? SITE.homeFee : SITE.clinicFee;
+const pick = i => { part = A[i] ? i : 0; $('#ar-' + part).checked = true; total(); };
+$('#ar').onchange = e => pick(+e.target.value); $('#mode').onchange = () => total();
+$('#pf').onsubmit = e => { e.preventDefault(); const v = $('#pc').value.trim(); if (!/^\d{6}$/.test(v)) return $('#po').textContent = 'Enter a 6-digit pincode.';
+  if (SITE.homePincodes.includes(v)) { $('#mode-home').checked = true; total(); $('#po').innerHTML = `Yes, we visit ${v}. <a href="#book">Book a home session</a>`; } else $('#po').textContent = `We don't visit ${v} yet. You can still book at the clinic.`; };
+const w = kit.when($('#wn')), h = kit.who($('#wh'), {name: "Patient's name"});
+const total = () => app.sum(`<li><span>${A[part].name}<small>${home() ? 'Home visit' : 'At the clinic'}</small></span><span>${money(fee())}</span></li>`, 'Per session', money(fee()), (w.get().text ? w.get().text + '. ' : '') + 'Pay after the session.');
+$('#wn').addEventListener('change', total); addEventListener('kit-change', total);
+const s = app.steps({kind: 'Session', w, h, checks: [() => true, () => w.check(), () => h.check()], rows: () => [['For', A[part].name], ['Where', home() ? 'Home visit' : 'At the clinic'], ['Fee', money(fee())]], done: () => pick(0), save: () => [part, home()], load: d => { if (d?.[1]) $('#mode-home').checked = true; pick(d?.[0] || 0); }});
+}
+</script>
+</body>
+</html>
